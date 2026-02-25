@@ -1,0 +1,33 @@
+{
+  "name": "gestorfx",
+  "version": "1.0.6",
+  "description": "GestorFX: Clientes, Productos, Proveedores, Ventas, Órdenes de compra, Cotizaciones, Servicios, Configuraciones, Gastos, Soporte técnico y Reportes.",
+  "authors": [
+    "Grisalis Technologies"
+  ],
+  "main": "src/index.js",
+  "scripts": {
+    "start": "electron-forge start",
+    "package": "electron-forge package",
+    "make": "electron-forge make",
+    "postinstall": "electron-rebuild"
+  },
+  "dependencies": {
+    "better-sqlite3": "^9.4.3",
+    "bootstrap": "^5.3.2",
+    "electron-squirrel-startup": "^1.0.1",
+    "exceljs": "^4.4.0",
+    "pdfkit": "^0.13.0"
+  },
+  "devDependencies": {
+    "@electron-forge/cli": "^7.9.0",
+    "@electron-forge/maker-deb": "^7.9.0",
+    "@electron-forge/maker-rpm": "^7.9.0",
+    "@electron-forge/maker-squirrel": "^7.9.0",
+    "@electron-forge/maker-zip": "^7.9.0",
+    "@electron-forge/plugin-auto-unpack-natives": "^7.9.0",
+    "@electron-forge/plugin-fuses": "^7.9.0",
+    "@electron/fuses": "^1.8.0",
+    "electron": "^27.3.11"
+  }
+}

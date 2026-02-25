@@ -1,0 +1,174 @@
+# Manual de Usuario - GestorFX
+
+**Versión del Sistema:** 1.0.6   
+**Desarrollado por:** Grisalis Technologies
+
+---
+
+## 1. Introducción
+GestorFX es un sistema de gestión empresarial (ERP) integral diseñado para optimizar la administración de su negocio. Esta plataforma le permite controlar inventarios, ventas, servicios, créditos, compras y facturación desde una interfaz moderna y fácil de usar.
+
+---
+
+## 2. Acceso y Apertura de Caja
+
+### 2.1. Iniciar Sesión
+Al abrir la aplicación, encontrará la pantalla de acceso.
+*   **Usuario:** Ingrese su nombre de usuario asignado (por defecto: `admin`).
+*   **Contraseña:** Ingrese su clave de seguridad (por defecto: `12345`).
+*   Haga clic en **"Ingresar"**.
+
+### 2.2. Valor Inicial del Día
+Por seguridad y control financiero, el sistema le solicitará ingresar el **Valor Inicial del Día** cada vez que inicie sesión.
+*   Ingrese la cantidad de dinero en efectivo con la que abre la caja (base).
+*   Esto es fundamental para el cuadre de caja al final del día.
+
+---
+
+## 3. Panel de Control (Dashboard)
+Es la pantalla principal que ofrece una visión global del estado de su negocio en tiempo real.
+
+*   **Tarjetas Informativas:** Visualice rápidamente el total de Clientes, Productos, Proveedores, Ventas del día, Cotizaciones, Servicios y Órdenes de Compra.
+*   **Gráfico de Rendimiento:** Un gráfico interactivo muestra la tendencia de ventas de los últimos 7 días.
+*   **Alertas:** Notificaciones automáticas sobre **Stock Bajo** y **Cuentas por Pagar** (facturas de proveedores vencidas o próximas a vencer).
+*   **Gestión Operativa (NUEVO):**
+    *   **Servicios Programados:** Lista de servicios pendientes de ejecución ordenados por fecha.
+    *   **Borradores de Servicios:** Acceso rápido a servicios en estado "Abierto" para continuar trabajando.
+*   **Menú Lateral:** Navegación rápida a todos los módulos del sistema. Puede colapsar este menú usando el botón de hamburguesa (☰) en la parte superior izquierda.
+
+---
+
+## 4. Módulo de Ventas (Punto de Venta)
+El corazón del sistema para facturación rápida y eficiente.
+
+### 4.1. Realizar una Venta
+1.  **Agregar Productos:**
+    *   **Escáner:** Use su lector de código de barras en el campo "Escanear / Ingresar código". Si el producto existe, se abrirá una vista previa para confirmar cantidad. Si no existe, el sistema le preguntará si desea crearlo.
+    *   **Búsqueda Manual:** Escriba el nombre o código en el campo "Producto" y selecciónelo de la lista desplegable.
+    *   **Variantes:** Si el producto tiene presentaciones (ej. "Bulto" vs "Kilo"), el sistema le pedirá seleccionar cuál desea vender.
+2.  **Seleccionar Cliente:** Elija un cliente de la lista o déjelo en blanco para "Cliente General".
+3.  **Ajustar Precios:** En la tabla de ítems, encontrará un menú desplegable para elegir entre **Precio Normal, Especial 1 y Especial 2** para cada producto agregado.
+4.  **Finalizar:** Verifique el total y haga clic en **"Finalizar Venta" (F9)**.
+
+### 4.2. Procesar Pago
+Al finalizar, se abrirá una ventana de pago:
+*   **Tipo de Venta:** Contado o Crédito.
+*   **Métodos de Pago:** Ingrese cuánto recibe en **Efectivo** y/o **Transferencia**. El sistema soporta pagos mixtos.
+*   **Cambio:** El sistema calculará automáticamente el dinero a devolver al cliente.
+
+### 4.3. Historial de Facturas
+Debajo del área de venta verá las últimas transacciones.
+*   **Descargar Factura:** Genera la factura digital (PDF).
+*   **Recibo:** Genera un **Recibo de Caja** oficial en PDF con el valor en letras, ideal para soportes contables.
+*   **Imprimir:** Envía la factura a la impresora térmica o láser configurada.
+*   **Editar:** (Solo Administrador) Permite modificar una venta existente. El sistema ajustará automáticamente el inventario y los saldos. Si la venta ya tenía pagos, se gestionarán las diferencias (cobro adicional o devolución).
+*   **Eliminar:** (Solo Administrador) Permite anular una venta, devolviendo automáticamente los productos al inventario.
+
+### 4.4. Gestión de Créditos
+En la pestaña lateral o sección inferior, puede ver las ventas a crédito pendientes.
+*   **Abonar:** Registre pagos parciales a una deuda, especificando si es en **Efectivo** o **Transferencia** (con referencia).
+*   **Historial:** Vea el saldo pendiente y el total abonado por cliente.
+
+---
+
+## 5. Módulo de Productos (Inventario)
+Administre todo su catálogo de artículos.
+
+*   **Crear Producto:** Ingrese Código, Nombre, Categoría, Costo, Precio de Venta y Stock.
+*   **Precios Múltiples:** Puede definir hasta 3 precios de venta por producto: **Normal, Especial 1 y Especial 2**.
+*   **Cálculo Inteligente:** El sistema calcula automáticamente los precios basándose en el margen de ganancia ingresado, o viceversa (calcula el margen si ingresa el precio directo). Soporta decimales.
+*   **Variantes (Unidades de Medida):** Venda un mismo producto en diferentes presentaciones (ej. Unidad, Caja, Metro). Cada variante puede tener sus propios costos y su propio juego de 3 precios de venta, con la opción de calcularlos también por margen de utilidad.
+*   **Stock Mínimo:** Defina una cantidad mínima para que el sistema le avise cuándo reabastecer.
+*   **Exportar:** Botones para descargar su inventario completo en **Excel** o **PDF**.
+
+---
+
+## 6. Módulo de Servicios
+Ideal para negocios que ofrecen mano de obra, reparaciones o paquetes.
+
+*   **Crear Servicio:** Defina el nombre, precio y asocie un **Cliente** específico para llevar un mejor control.
+*   **Estados del Servicio:**
+    *   **Abierto:** Borrador editable.
+    *   **Cotizado:** Enviado a cotización (bloqueado para edición).
+    *   **Finalizado:** Facturado y cerrado.
+    *   **Anulado:** Cancelado (devuelve stock).
+*   **Programación:** Asigne una **Fecha Programada** y marque el servicio como **"Realizado"** cuando se ejecute el trabajo operativo.
+*   **Abonos:** Registre pagos parciales (anticipos) mediante el botón "Registrar Abono". Estos ingresos entran a la caja del día.
+*   **Asociar Materiales:** Puede vincular productos del inventario al servicio. Soporta variantes y **selección de precios** (Normal, Esp 1, Esp 2). El sistema guardará el precio específico que elija para cada material, respetándolo al editar o facturar.
+*   **Facturación:** Al enviar a Venta, el sistema descuenta los abonos previos del total a pagar.
+*   **Acciones:** Menú desplegable moderno para gestionar todas las operaciones (Editar, Anular, Ver Pagos, Marcar Realizado, etc.).
+
+---
+
+## 7. Módulo de Cotizaciones
+Genere propuestas comerciales profesionales sin descontar inventario.
+
+*   **Crear:** Seleccione cliente y productos. Soporta variantes y selección de precios múltiples (Normal, Esp 1, Esp 2) directamente en el carrito.
+*   **Editar:** Puede modificar cotizaciones guardadas previamente.
+*   **Exportar:** Genere un PDF formal con el logo de su empresa para enviar al cliente.
+*   **Aprobar:** Cuando el cliente acepte, haga clic en "Aprobar". El sistema verificará el stock disponible (convirtiendo las variantes a la unidad base del inventario) y abrirá la ventana de pago para convertirla en una Venta real inmediatamente.
+
+---
+
+## 8. Módulo de Órdenes de Compra
+Controle el reabastecimiento con sus proveedores.
+
+*   **Generar Orden:** Seleccione el proveedor y agregue los productos que desea pedir, con sus costos de compra.
+*   **Opciones de Compra:** Puede marcar si la orden **Incluye IVA** y establecer una **Fecha de Vencimiento** para el pago.
+*   **Estado:** Las órdenes se crean en estado "Pendiente".
+*   **Editar:** Permite modificar órdenes que aún no han sido recibidas.
+*   **Recibir Mercancía:** Cuando llegue el pedido físico, ingrese a la orden y haga clic en el botón de recibir. Esto **sumará automáticamente** las cantidades al stock de sus productos.
+*   **Pagos y Retenciones:** Al registrar un pago a proveedor, puede aplicar **Retenciones en la Fuente**. El sistema descontará la retención del pago neto pero reducirá la deuda total por el valor completo.
+
+---
+
+## 9. Clientes y Proveedores
+Bases de datos para gestionar la información de contacto de sus terceros.
+
+*   **Clientes:** Historial de compras, datos de contacto y NIT/Cédula para facturación.
+*   **Proveedores:** Gestión de datos para órdenes de compra.
+
+---
+
+## 10. Reportes y Estadísticas
+Analice la salud financiera de su negocio mediante pestañas especializadas:
+
+*   **Reporte de Ventas:**
+    *   **Resumen de Ventas:** Total facturado (Contado + Crédito).
+    *   **Ingresos Reales (Caja):** Dinero realmente recibido en el periodo (incluye abonos a créditos antiguos y abonos de servicios).
+    *   **Utilidad Real:** (Precio Venta - Precio Compra).
+*   **Reporte de Egresos:** Listado detallado de gastos registrados. Puede ver el detalle de cada gasto, descargar su comprobante individual o exportar el reporte completo a PDF.
+*   **Reporte de Retenciones (DIAN):** Tabla detallada y resumen por concepto de las retenciones aplicadas a proveedores, lista para facilitar la declaración de impuestos.
+*   **Reporte de Modificaciones:** (Solo Admin) Auditoría de cambios importantes en el sistema (ej. edición de facturas).
+*   **Exportar:** Descargue los reportes en PDF.
+
+---
+
+## 11. Configuración (Ajustes)
+Personalice el sistema a su medida mediante una interfaz de pestañas:
+
+*   **Datos de Empresa:** Configure Nombre, NIT, Dirección, Teléfono y cargue su **Logo**. Estos datos aparecerán en todas las facturas y reportes PDF.
+*   **Impresión:** Seleccione su impresora predeterminada y el tamaño de papel (Ticket 80mm, 57mm o Carta A4).
+*   **Usuarios:** (Solo Admin) Cree, edite o elimine usuarios del sistema. Asigne roles de "Administrador" (acceso total) o "Usuario" (acceso restringido a ventas e inventario básico).
+
+---
+
+## 12. Soporte Técnico
+GestorFX cuenta con un módulo de ayuda integrado.
+
+*   Si encuentra un error o tiene una duda, vaya al menú **Soporte Técnico**.
+*   Llene el formulario con el Asunto y la Descripción del problema.
+*   Al hacer clic en "Enviar Reporte", el sistema abrirá su cliente de correo predeterminado listo para enviar la información directamente al equipo de desarrollo (`contacto.grisalistech@gmail.com`).
+
+---
+
+## Preguntas Frecuentes (FAQ)
+
+**¿Cómo cierro la caja?**
+El sistema realiza el cierre lógico al generar el reporte del día. Asegúrese de que el "Total en Efectivo" del reporte coincida con el dinero físico en su cajón (Valor Inicial + Ventas en Efectivo - Gastos).
+
+**¿Puedo usar el sistema sin internet?**
+Sí, GestorFX es una aplicación de escritorio y funciona 100% offline. Solo necesita internet si desea enviar un reporte de soporte técnico por correo.
+
+**¿Cómo hago una copia de seguridad?**
+La base de datos se encuentra en su equipo local. Se recomienda copiar periódicamente el archivo `database.sqlite` a una memoria USB o nube.  
